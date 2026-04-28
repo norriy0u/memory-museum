@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Memory Museum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Background Ambient Audio Button -->
+  <button id="btn-audio" class="audio-btn">🔊 UNMUTE</button>
+
+  <!-- 3D Canvas -->
+  <div id="canvas-container"></div>
+
+  <!-- Entry Screen UI -->
+  <div id="entry-screen" class="ui-layer">
+    <div class="museum-header">
+      <h1>MEMORY MUSEUM</h1>
+      <p class="subtitle">Every photo is a room in the gallery of your life.</p>
+    </div>
+    
+    <div class="donation-form card">
+      <h2>Donate a Memory 📷</h2>
+      <p>Upload a photograph to construct its diorama.</p>
+      
+      <div id="drop-zone" class="drop-zone">
+        <span class="icon">🖼️</span>
+        <p>Drag & Drop or <span class="text-link">Click to Browse</span></p>
+        <input type="file" id="file-input" accept="image/*" class="hidden">
+      </div>
+      
+      <div id="preview-area" class="hidden mt-4">
+        <img id="image-preview" src="" alt="Memory Preview">
+        <button id="btn-analyze" class="btn-primary mt-4">Build Diorama</button>
+      </div>
+    </div>
+
+    <div id="gallery-rooms" class="gallery-nav hidden card mt-4">
+      <h3>Your Gallery Rooms</h3>
+      <div id="room-list" class="room-list"></div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen" class="ui-layer hidden loading-bg">
+    <div class="turnstile-loader">
+      <svg viewBox="0 0 100 100" class="turnstile-svg">
+        <line x1="50" y1="50" x2="50" y2="10" stroke="#b4935e" stroke-width="4" stroke-linecap="round"/>
+        <line x1="50" y1="50" x2="85" y2="70" stroke="#b4935e" stroke-width="4" stroke-linecap="round"/>
+        <line x1="50" y1="50" x2="15" y2="70" stroke="#b4935e" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="8" fill="#b4935e" />
+      </svg>
+    </div>
+    <h2 class="mt-4">Analyzing Memory...</h2>
+    <p class="mt-2" id="loading-text">Extracting era, objects, and mood.</p>
+  </div>
+
+  <!-- In-Gallery UI -->
+  <div id="gallery-ui" class="ui-layer hidden pointer-none">
+    
+    <!-- Placard (Left or Bottom depending on screen) -->
+    <div class="placard card pointer-auto">
+      <h3 id="p-era">The 1970s</h3>
+      <p class="p-setting"><span id="p-setting">Indoor</span> • <span id="p-type">Home</span></p>
+      <div class="p-divider"></div>
+      <p><strong>Mood:</strong> <span id="p-mood">Warm</span></p>
+      <p><strong>Detected Objects:</strong> <span id="p-objects">table, chair, lamp</span></p>
+      <div class="p-divider"></div>
+      <div id="note-display">
+        <p class="p-note italic">"No note attached."</p>
+        <button id="btn-add-note" class="btn-text mt-2">✎ Add Note</button>
+      </div>
+      <div id="note-input-area" class="hidden mt-2">
+        <textarea id="note-text" rows="3" placeholder="Write a memory..."></textarea>
+        <button id="btn-save-note" class="btn-small mt-2">Save</button>
+      </div>
+    </div>
+
+    <!-- Actions (Right/Top) -->
+    <div class="gallery-actions pointer-auto">
+      <button id="btn-capture" class="btn-icon" title="Capture Memory">📸</button>
+      <button id="btn-exit" class="btn-icon" title="Exit Room">🚪</button>
+    </div>
+
+    <!-- Mobile Navigation Controls -->
+    <div class="mobile-nav pointer-auto hidden" id="mobile-nav">
+      <button id="btn-walk-forward" class="btn-nav">🔍 Walk Closer</button>
+      <button id="btn-walk-back" class="btn-nav">🔙 Step Back</button>
+      <div class="gyro-hint">Tilt device to look around</div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
